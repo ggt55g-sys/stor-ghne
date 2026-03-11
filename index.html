@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر | منتجات متنوعة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        /* بنر عادي */
+        .banner {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ddd;
+        }
+
+        .banner h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .banner p {
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* شريط تنقل */
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 300;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5em;
+            color: #000;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #0066cc;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.6em;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* حاوية رئيسية */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* شبكة المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        @media (min-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* بطاقة منتج - بدون ابيض واسود */
+        .product-card {
+            background: white;
+            border: 1px solid #000000;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #0066cc;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        @media (min-width: 768px) {
+            .product-image {
+                height: 200px;
+            }
+        }
+
+        .product-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1em;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        @media (min-width: 768px) {
+            .product-title {
+                font-size: 1.2em;
+            }
+        }
+
+        .product-description {
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            height: 50px;
+            overflow: hidden;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .product-description {
+                display: block;
+                font-size: 0.9em;
+                height: 60px;
+            }
+        }
+
+        .product-price {
+            color: #0066cc;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .product-price {
+                font-size: 1.3em;
+            }
+        }
+
+        /* الزر الأزرق */
+        .add-to-cart {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-radius: 5px;
+        }
+
+        @media (min-width: 768px) {
+            .add-to-cart {
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+        }
+
+        .add-to-cart:hover {
+            background: #0052a3;
+        }
+
+        /* قائمة التواصل */
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-method {
+            background: white;
+            padding: 12px 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: #333;
+            font-size: 1em;
+            font-weight: 500;
+            min-width: 150px;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .contact-method:hover {
+            background: #0066cc;
+            color: white;
+            border-color: #0066cc;
+        }
+
+        .contact-method:hover img {
+            filter: brightness(0) invert(1);
+        }
+
+        .contact-method img {
+            width: 24px;
+            height: 24px;
+            transition: filter 0.3s ease;
+        }
+
+        /* سلة مع صور */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-content {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-header h2 {
+            color: #333;
+            font-size: 1.2em;
+            font-weight: 400;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1em;
+        }
+
+        .cart-item-price {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .cart-item-remove {
+            background: #ff4444;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-remove:hover {
+            background: #cc0000;
+        }
+
+        .cart-total {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+            font-weight: bold;
+            font-size: 1.2em;
+            display: flex;
+            justify-content: space-between;
+            color: #333;
+        }
+
+        /* نموذج الاسم فقط */
+        .name-form {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .name-form h3 {
+            color: #333;
+            font-size: 0.95em;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .name-form input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+        }
+
+        .name-form input:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .confirm-order-btn {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.95em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .confirm-order-btn:hover {
+            background: #0052a3;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 25px 0 15px;
+            font-size: 1.6em;
+            font-weight: 300;
+            color: #333;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        /* نافذة نجاح الطلب */
+        .order-success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .success-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .success-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .ticket-number {
+            background: #f5f5f5;
+            color: #0066cc;
+            padding: 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .customer-name {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .success-social {
+            margin: 25px 0;
+        }
+
+        .success-social p {
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .success-social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .success-social-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .success-social-btn:hover {
+            background: #0066cc;
+            color: white;
+            border-color: #0066cc;
+        }
+
+        .success-social-btn:hover img {
+            filter: brightness(0) invert(1);
+        }
+
+        .success-social-btn img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .close-success-btn {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            border-radius: 5px;
+            width: 100%;
+            font-weight: 500;
+        }
+
+        .close-success-btn:hover {
+            background: #0052a3;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            z-index: 4000;
+            font-size: 0.9em;
+            animation: fadeInOut 1.5s ease;
+            box-shadow: 0 5px 15px rgba(0,102,204,0.3);
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(-50%, -20px); }
+            20% { opacity: 1; transform: translate(-50%, 0); }
+            80% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, -20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط تنقل -->
+    <nav class="navbar">
+        <a href="#" class="logo">️متجر الجهني</a>
+        <div class="cart-icon" onclick="toggleCart()">
+            <img src="M.jpg" alt="slh"
+            width="40">
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </nav>
+
+    <!-- بنر -->
+    <div class="banner">
+        <h1>تسوق بسهولة</h1>
+        <p>ماب السرقة روب+ماب السرقة فورت+كل شي</p>
+    </div>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="container">
+        <div style="text-align: center;">
+            <h2 class="section-title">منتجاتنا (29)</h2>
+        </div>
+
+        <!-- شبكة المنتجات - 29 منتج -->
+        <div class="products-grid" id="productsGrid">
+            <!-- المنتج 1 -->
+            <div class="product-card" data-id="1" data-price="150" data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400">
+                <img src="mlhandhel.JPG" alt="ملح و خل" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">ملح و خل  50m/s</h3>
+                    <p class="product-description">ملح و خل  50 مليون في الثانية</p>
+                    <div class="product-price">ريال35</div>
+                    <button class="add-to-cart" onclick="addToCart(1)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 2 -->
+            <div class="product-card" data-id="2" data-price="299" data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400">
+                <img src="mlh.png" alt="ملح و خل" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title"> 
+                     650m/s ملح و خل</h3>
+                    <p class="product-description">ملح و خل 650m/s</p>
+                    <div class="product-price">250 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(2)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 3 -->
+            <div class="product-card" data-id="3" data-price="180" data-image="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400">
+                <img src="tra .png" alt="تراليدون" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">تراليدون 27.5m/s</h3>
+                    <p class="product-description">تراليدون 27.5m/s</p>
+                    <div class="product-price">50ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(3)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 4 -->
+            <div class="product-card" data-id="4" data-price="220" data-image="https://images.unsplash.com/photo-1511499767150-a48a237f0080?w=400">
+                <img src="goare .png" alt="جواري المال و التقود 315m/s" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">جواري المال و النقود 315m/s
+                    </h3>
+                    <p class="product-description">جواري المال و النقود315m/s</p>
+                    <div class="product-price">70ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(4)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 5 -->
+            <div class="product-card" data-id="5" data-price="350" data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="حذاء" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">حذاء رياضي</h3>
+                    <p class="product-description">حذاء مريح للجري والمشي اليومي</p>
+                    <div class="product-price">350 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(5)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 6 -->
+            <div class="product-card" data-id="6" data-price="420" data-image="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400">
+                <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400" alt="عطر" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">عطر فرنسي</h3>
+                    <p class="product-description">عطر فاخر برائحة منعشة تدوم طويلاً</p>
+                    <div class="product-price">420 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(6)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 7 -->
+            <div class="product-card" data-id="7" data-price="120" data-image="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=400">
+                <img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=400" alt="قميص" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">قميص قطني</h3>
+                    <p class="product-description">قميص ناعم ومريح مناسب لجميع الأوقات</p>
+                    <div class="product-price">120 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(7)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 8 -->
+            <div class="product-card" data-id="8" data-price="280" data-image="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400">
+                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400" alt="بنطال" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">بنطال جينز</h3>
+                    <p class="product-description">بنطال كلاسيكي بتصميم عصري وجودة عالية</p>
+                    <div class="product-price">280 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(8)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 9 -->
+            <div class="product-card" data-id="9" data-price="75" data-image="https://images.unsplash.com/photo-1609592424914-394003d9e25e?w=400">
+                <img src="https://images.unsplash.com/photo-1609592424914-394003d9e25e?w=400" alt="حافظة" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">حافظة جوال</h3>
+                    <p class="product-description">حماية ممتازة لهاتفك مع تصميم أنيق</p>
+                    <div class="product-price">75 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(9)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 10 -->
+            <div class="product-card" data-id="10" data-price="130" data-image="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400">
+                <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400" alt="شاحن" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">شاحن متنقل</h3>
+                    <p class="product-description">بطارية خارجية سعة كبيرة تشحن جهازك مرتين</p>
+                    <div class="product-price">130 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(10)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 11 -->
+            <div class="product-card" data-id="11" data-price="950" data-image="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400" alt="كاميرا" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">كاميرا رقمية</h3>
+                    <p class="product-description">كاميرا احترافية بدقة عالية للتصوير</p>
+                    <div class="product-price">950 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(11)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 12 -->
+            <div class="product-card" data-id="12" data-price="45" data-image="https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400">
+                <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400" alt="حامل" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">حامل جوال</h3>
+                    <p class="product-description">حامل متعدد الاستخدامات قابل للطي</p>
+                    <div class="product-price">45 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(12)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 13 -->
+            <div class="product-card" data-id="13" data-price="25" data-image="https://images.unsplash.com/photo-1608315398428-c6d76804838d?w=400">
+                <img src="https://images.unsplash.com/photo-1608315398428-c6d76804838d?w=400" alt="مفاتيح" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">سلسلة مفاتيح</h3>
+                    <p class="product-description">سلسلة أنيقة تحمل جميع مفاتيحك</p>
+                    <div class="product-price">25 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(13)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 14 -->
+            <div class="product-card" data-id="14" data-price="160" data-image="https://images.unsplash.com/photo-1627123424574-724758594e93?w=400">
+                <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=400" alt="محفظة" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">محفظة جلد</h3>
+                    <p class="product-description">محفظة جلدية طبيعية متعددة الجيوب</p>
+                    <div class="product-price">160 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(14)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 15 -->
+            <div class="product-card" data-id="15" data-price="85" data-image="https://images.unsplash.com/photo-1521369909029-2aed67434450?w=400">
+                <img src="https://images.unsplash.com/photo-1521369909029-2aed67434450?w=400" alt="قبعة" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">قبعة صيفية</h3>
+                    <p class="product-description">قبعة أنيقة تحمي من الشمس</p>
+                    <div class="product-price">85 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(15)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 16 -->
+            <div class="product-card" data-id="16" data-price="95" data-image="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=400">
+                <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=400" alt="نظارة قراءة" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">نظارة قراءة</h3>
+                    <p class="product-description">نظارة مريحة للقراءة والاستخدام اليومي</p>
+                    <div class="product-price">95 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(16)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 17 -->
+            <div class="product-card" data-id="17" data-price="55" data-image="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400">
+                <img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400" alt="سوار" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">سوار رياضي</h3>
+                    <p class="product-description">سوار بتصميم عصري ومريح</p>
+                    <div class="product-price">55 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(17)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 18 -->
+            <div class="product-card" data-id="18" data-price="190" data-image="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400" alt="خاتم" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">خاتم فضي</h3>
+                    <p class="product-description">خاتم أنيق مناسب للرجال والنساء</p>
+                    <div class="product-price">190 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(18)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 19 -->
+            <div class="product-card" data-id="19" data-price="320" data-image="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400" alt="سلسال" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">سلسال ذهبي</h3>
+                    <p class="product-description">سلسال بتصميم عصري وجذاب</p>
+                    <div class="product-price">320 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(19)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 20 -->
+            <div class="product-card" data-id="20" data-price="210" data-image="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400" alt="مكياج" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">مكياج نسائي</h3>
+                    <p class="product-description">مجموعة مكياج متكاملة بألوان رائعة</p>
+                    <div class="product-price">210 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(20)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 21 -->
+            <div class="product-card" data-id="21" data-price="140" data-image="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=400">
+                <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=400" alt="كريم" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">كريم بشرة</h3>
+                    <p class="product-description">كريم مغذي للبشرة بمواد طبيعية</p>
+                    <div class="product-price">140 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(21)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 22 -->
+            <div class="product-card" data-id="22" data-price="280" data-image="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400" alt="عصارة" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">عصارة فواكه</h3>
+                    <p class="product-description">عصارة سهلة الاستخدام لتحضير العصائر</p>
+                    <div class="product-price">280 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(22)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 23 -->
+            <div class="product-card" data-id="23" data-price="320" data-image="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=400">
+                <img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=400" alt="خلاط" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">خلاط كهربائي</h3>
+                    <p class="product-description">خلاط قوي لتحضير العصائر والطعام</p>
+                    <div class="product-price">320 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(23)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 24 -->
+            <div class="product-card" data-id="24" data-price="180" data-image="https://images.unsplash.com/photo-1511380892889-21476a8b7ab8?w=400">
+                <img src="https://images.unsplash.com/photo-1511380892889-21476a8b7ab8?w=400" alt="محمصة" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">محمصة خبز</h3>
+                    <p class="product-description">محمصة عملية بتصميم عصري</p>
+                    <div class="product-price">180 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(24)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 25 -->
+            <div class="product-card" data-id="25" data-price="150" data-image="https://images.unsplash.com/photo-1579869847514-5cdc187081b5?w=400">
+                <img src="https://images.unsplash.com/photo-1579869847514-5cdc187081b5?w=400" alt="غلاية" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">غلاية ماء</h3>
+                    <p class="product-description">غلاية كهربائية سريعة وآمنة</p>
+                    <div class="product-price">150 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(25)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 26 -->
+            <div class="product-card" data-id="26" data-price="220" data-image="https://images.unsplash.com/photo-1583255442502-451da806b8f1?w=400">
+                <img src="https://images.unsplash.com/photo-1583255442502-451da806b8f1?w=400" alt="مكواة" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">مكواة بخار</h3>
+                    <p class="product-description">مكواة بخار تكوي الملابس بسهولة</p>
+                    <div class="product-price">220 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(26)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 27 -->
+            <div class="product-card" data-id="27" data-price="290" data-image="https://images.unsplash.com/photo-1558317374-067fb5f30001?w=400">
+                <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?w=400" alt="مكنسة" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">مكنسة صغيرة</h3>
+                    <p class="product-description">مكنسة محمولة لتنظيف الأماكن الضيقة</p>
+                    <div class="product-price">290 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(27)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 28 -->
+            <div class="product-card" data-id="28" data-price="110" data-image="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400">
+                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400" alt="مروحة" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">مروحة مكتب</h3>
+                    <p class="product-description">مروحة هادئة ومريحة للمكتب والمنزل</p>
+                    <div class="product-price">110 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(28)">➕ أضف</button>
+                </div>
+            </div>
+
+            <!-- المنتج 29 -->
+            <div class="product-card" data-id="29" data-price="170" data-image="https://images.unsplash.com/photo-1618213749402-4731d891e6dc?w=400">
+                <img src="https://images.unsplash.com/photo-1618213749402-4731d891e6dc?w=400" alt="دفاية" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">دفاية صغيرة</h3>
+                    <p class="product-description">دفاية كهربائية صغيرة وآمنة للشتاء</p>
+                    <div class="product-price">170 ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(29)">➕ أضف</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة التواصل -->
+        <div style="text-align: center;">
+            <h2 class="section-title">تواصل معنا</h2>
+        </div>
+        <div class="contact-methods">
+            <div class="contact-method" onclick="window.open('https://www.tiktok.com/@aljuhane518?_r=1&_t=ZS-94b78W6Mzzg', '_blank')">
+     <a href="https://www.tiktok.com/@aljuhane518?_r=1&_t=ZS-94b994tiaTl">   
+      <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+      </a>     
+         
+                <span>تيك توك</span>
+            </div>
+            <div class="contact-method" onclick="window.open('https://snapchat.com/t
+            /iQa5Xcs8', '_blank')">
+              <a href="https://snapchat.com/t/lTsxiscq">
+           <img src="Saab.PNG" alt="Snapchat">
+           </a>
+                <span>سناب شات</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة السلة -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>🛒 سلة التسوق</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            
+            <!-- منتجات السلة -->
+            <div id="cartItems"></div>
+            
+            <!-- إجمالي السلة -->
+            <div class="cart-total" id="cartTotal">
+                <span>المجموع:</span>
+                <span>0 ريال</span>
+            </div>
+
+            <!-- نموذج الاسم فقط -->
+            <div id="nameFormContainer" style="display: none;" class="name-form">
+                <h3>أدخل اسمك لإتمام الطلب:</h3>
+                <input type="text" id="customerName" placeholder="الاسم الكريم" required>
+                <button class="confirm-order-btn" onclick="confirmOrder()">تأكيد الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة نجاح الطلب -->
+    <div class="order-success-modal" id="orderSuccessModal">
+        <div class="success-content">
+            <div class="success-icon">✅</div>
+            <div class="success-title">تم الطلب بنجاح!</div>
+            <div class="customer-name" id="successCustomerName"></div>
+            <div class="ticket-number" id="successTicketNumber"></div>
+            
+            <div class="success-social">
+                <p>📞 تواصل معنا لمتابعة طلبك</p>
+                <div class="success-social-buttons">
+                    <div class="success-social-btn" onclick="window.open('https://www.tiktok.com/@aljuhane518?_r=1&_t=ZS-94b78W6Mzzg', '_blank')">
+                      <a href="https://www.tiktok.com/@aljuhane518?_r=1&_t=ZS-94b994tiaTl">
+           <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok"></a>
+                        
+                        <span>تيك توك</span>
+                    </div>
+                    <div class="success-social-btn" onclick="window.open('https://snapchat.com/t/iQa5Xcs8', '_blank')">
+                      <a href="https://snapchat.com/t/AQx4UMS3"> 
+           <img src="Saab.PNG" alt="Snapchat">
+                      </a>
+     
+                        <span>سناب شات</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="close-success-btn" onclick="closeSuccessModal()">حسناً</button>
+        </div>
+    </div>
+
+    <!-- إضافة مكتبة EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script>
+        // =============================================
+        // تهيئة EmailJS
+        // =============================================
+        (function() {
+            emailjs.init("zTEhaEj-EvMG62Ra9");
+            console.log("✅ EmailJS initialized");
+        })();
+
+        // =============================================
+        // إعدادات EmailJS
+        // =============================================
+        const EMAILJS_CONFIG = {
+            SERVICE_ID: "service_h3awp09",       // Service ID
+            TEMPLATE_ID: "template_zazt34k",      // Template ID
+            PUBLIC_KEY: "zTEhaEj-EvMG62Ra9"       // Public Key
+        };
+
+        // =============================================
+        // متغيرات عامة
+        // =============================================
+        let cart = [];
+        const usedOrderNumbers = new Set();
+
+        // دالة إنشاء رقم طلب فريد
+        function generateUniqueOrderNumber() {
+            const now = new Date();
+            const year = now.getFullYear().toString().slice(-2);
+            const month = (now.getMonth() + 1).toString().padStart(2, '0');
+            const day = now.getDate().toString().padStart(2, '0');
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            
+            const orderNumber = `ORD-${year}${month}${day}-${hours}${minutes}${seconds}-${random}`;
+            
+            if (usedOrderNumbers.has(orderNumber)) {
+                return generateUniqueOrderNumber();
+            }
+            
+            usedOrderNumbers.add(orderNumber);
+            return orderNumber;
+        }
+
+        // دوال السلة
+        function addToCart(productId) {
+            try {
+                const productCard = document.querySelector(`.product-card[data-id="${productId}"]`);
+                if (!productCard) return;
+                
+                const title = productCard.querySelector('.product-title').textContent;
+                const price = parseInt(productCard.dataset.price);
+                const image = productCard.dataset.image;
+                
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: productId,
+                        title: title,
+                        price: price,
+                        image: image,
+                        quantity: 1
+                    });
+                }
+                
+                updateCartDisplay();
+                showNotification('✅ تمت الإضافة', 'success');
+            } catch (error) {
+                console.error('خطأ:', error);
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+            showNotification('🗑️ تمت الإزالة', 'info');
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            }
+
+            const cartItems = document.getElementById('cartItems');
+            const nameFormContainer = document.getElementById('nameFormContainer');
+            const cartTotal = document.querySelector('#cartTotal span:last-child');
+            
+            if (!cartItems || !nameFormContainer || !cartTotal) return;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div style="text-align: center; padding: 30px;">🛒 السلة فارغة</div>';
+                nameFormContainer.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" class="cart-item-image" loading="lazy">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">${item.price} ريال × ${item.quantity}</div>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+                    </div>
+                `).join('');
+                nameFormContainer.style.display = 'block';
+            }
+
+            cartTotal.textContent = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + ' ريال';
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            if (!modal) return;
+            
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+            if (modal.style.display === 'flex') {
+                document.getElementById('customerName').value = '';
+            }
+        }
+
+        // دالة إرسال البريد
+        function sendOrderEmail(orderData) {
+            return new Promise((resolve, reject) => {
+                let productList = '';
+                orderData.items.forEach((item, index) => {
+                    productList += `${index + 1}. ${item.title} - الكمية: ${item.quantity}\n`;
+                });
+
+                const templateParams = {
+                    to_email: "ahmedalzhrani2212@gmail.com",
+                    orderNumber: orderData.orderNumber,
+                    customerName: orderData.customerName,
+                    orderTime: new Date().toLocaleTimeString('ar-SA'),
+                    orderDate: new Date().toLocaleDateString('ar-SA'),
+                    productList: productList,
+                    total: orderData.total + ' ريال'
+                };
+
+                emailjs.send(
+                    EMAILJS_CONFIG.SERVICE_ID,
+                    EMAILJS_CONFIG.TEMPLATE_ID,
+                    templateParams
+                )
+                .then(response => {
+                    console.log('✅ تم الإرسال:', response);
+                    resolve(response);
+                })
+                .catch(error => {
+                    console.error('❌ فشل:', error);
+                    reject(error);
+                });
+            });
+        }
+
+        // دالة تأكيد الطلب
+        async function confirmOrder() {
+            const customerName = document.getElementById('customerName')?.value.trim();
+
+            if (!customerName) {
+                showNotification('❌ الرجاء إدخال الاسم', 'error');
+                return;
+            }
+
+            if (cart.length === 0) {
+                showNotification('❌ السلة فارغة', 'error');
+                return;
+            }
+
+            const orderNumber = generateUniqueOrderNumber();
+            
+            const orderData = {
+                orderNumber: orderNumber,
+                customerName: customerName,
+                items: cart.map(item => ({
+                    title: item.title,
+                    quantity: item.quantity
+                })),
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            };
+
+            showNotification('⏳ جاري إرسال الطلب...', 'info', 0);
+
+            try {
+                // إرسال البريد
+                sendOrderEmail(orderData).catch(err => console.log('بريد:', err));
+                
+                // إظهار نافذة النجاح
+                document.getElementById('successCustomerName').textContent = customerName;
+                document.getElementById('successTicketNumber').textContent = orderNumber;
+                document.getElementById('orderSuccessModal').style.display = 'flex';
+                
+                // تفريغ السلة
+                cart = [];
+                updateCartDisplay();
+                
+                // إغلاق السلة
+                toggleCart();
+
+            } catch (error) {
+                console.error('خطأ:', error);
+                showNotification('❌ فشل الطلب', 'error');
+            }
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('orderSuccessModal').style.display = 'none';
+        }
+
+        // دالة إظهار الإشعارات
+        function showNotification(message, type = 'info', duration = 2000) {
+            const old = document.querySelector('.notification');
+            if (old) old.remove();
+
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            
+            const colors = { success: '#28a745', error: '#dc3545', info: '#0066cc' };
+            notification.style.background = colors[type] || '#0066cc';
+            
+            document.body.appendChild(notification);
+
+            if (duration > 0) {
+                setTimeout(() => notification.remove(), duration);
+            }
+        }
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartDisplay();
+        });
+
+        // تصدير الدوال
+        window.addToCart = addToCart;
+        window.removeFromCart = removeFromCart;
+        window.toggleCart = toggleCart;
+        window.confirmOrder = confirmOrder;
+        window.closeSuccessModal = closeSuccessModal;
+    </script>
+</body>
+</html>
